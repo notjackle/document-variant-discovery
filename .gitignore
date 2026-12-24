@@ -1,0 +1,12 @@
+# data and caches (rebuilt by scripts/build_cache.py)
+data/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.jupyter_ystore.db
+.jupyter_ystore.db-journal
+.env
+.jupyter_token
+.jupyter/
+notebooks/*/

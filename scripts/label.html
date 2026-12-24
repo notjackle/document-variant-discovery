@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label the cards</title>
+<style>
+:root { --bg:#f4f4f2; --panel:#fff; --ink:#1c1c1a; --soft:#62625c; --line:#d9d9d3; --pick:#14507a; --pickbg:#e6eff6; --bad:#a3261b; --mat:#2b2b29; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html, body { height:100%; margin:0; }
+body { background:var(--bg); color:var(--ink); font:15px/1.4 system-ui, sans-serif; display:grid; grid-template:auto 1fr / 1fr 420px; }
+header { grid-column:1 / -1; display:flex; align-items:center; gap:16px; padding:8px 16px; background:var(--panel); border-bottom:1px solid var(--line); }
+header progress { flex:1; height:8px; accent-color:var(--pick); }
+#count { font-variant-numeric:tabular-nums; font-weight:600; }
+#stage { min-width:0; min-height:0; background:var(--mat); display:flex; overflow:auto; }
+#stage img { margin:auto; max-width:100%; max-height:100%; cursor:zoom-in; }
+#stage.zoom img { width:190%; max-width:none; max-height:none; cursor:zoom-out; }
+aside { background:var(--panel); border-left:1px solid var(--line); padding:9px 14px 0; overflow:auto; display:flex; flex-direction:column; gap:8px; }
+.foot { position:sticky; bottom:0; margin:auto -14px 0; padding:4px 14px 10px; background:var(--panel); border-top:1px solid var(--line); }
+fieldset { border:0; margin:0; padding:0; }
+legend { font-weight:600; padding:0 0 3px; }
+.opts { display:grid; gap:3px; }
+.two { grid-template-columns:1fr 1fr; }
+button { font:inherit; color:inherit; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:5px 9px; cursor:pointer; }
+button:hover { border-color:var(--soft); }
+#stage { outline:none; }
+button:focus-visible, input:focus-visible { outline:2px solid var(--pick); outline-offset:1px; }
+.opt { display:grid; grid-template-columns:22px 1fr; gap:8px; text-align:left; align-items:start; padding:3px 8px; line-height:1.25; }
+.opt[aria-pressed=true] { background:var(--pickbg); border-color:var(--pick); box-shadow:inset 0 0 0 1px var(--pick); }
+.opt small { display:block; color:var(--soft); font-size:12px; line-height:1.3; }
+kbd { font:600 12px/18px ui-monospace, monospace; text-align:center; min-width:20px; padding:0 4px; border:1px solid var(--line); border-radius:4px; background:var(--bg); display:inline-block; }
+#note { width:100%; font:inherit; padding:5px 8px; border:1px solid var(--line); border-radius:6px; }
+.row { display:flex; gap:8px; align-items:center; }
+#save { flex:1; background:var(--pick); color:#fff; border-color:var(--pick); font-weight:600; padding:9px; }
+#save kbd { background:transparent; color:#fff; border-color:#ffffff88; }
+#msg { min-height:20px; color:var(--bad); font-weight:600; }
+dialog { border:1px solid var(--line); border-radius:10px; padding:18px 22px; max-width:1200px; width:94vw; max-height:92vh; color:var(--ink); }
+.top { position:sticky; top:-18px; background:#fff; display:flex; justify-content:space-between; align-items:center; padding:10px 0; margin-top:-10px; }
+dialog h2 { margin:0; font-size:19px; } dialog h3 { margin:14px 0 4px; font-size:15px; }
+dialog ul { margin:6px 0 10px; padding-left:20px; }
+.ex { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; }
+.ex figure { margin:0; } .ex img { width:100%; aspect-ratio:3/2; object-fit:contain; border:1px solid var(--line); } .ex figcaption { font-size:12px; color:var(--soft); }
+@media (max-width:900px) { body { grid-template:auto 55vh auto / 1fr; height:auto; } aside { border-left:0; } }
+</style>
+</head>
+<body>
+<header>
+  <span id="count"></span><progress id="bar" max="1" value="0" aria-label="Cards labelled"></progress>
+  <button id="next-open">First unlabelled</button><button id="help">Rules and examples <kbd>?</kbd></button>
+</header>
+<div id="stage" tabindex="0" aria-label="Card image. Press Z to zoom."><img id="card" alt=""></div>
+<aside>
+  <fieldset><legend>1. What kind of card is it?</legend><div class="opts" id="kinds"></div></fieldset>
+  <fieldset id="subs-box" hidden><legend>Which layout?</legend><div class="opts two" id="subs"></div></fieldset>
+  <fieldset><legend>2. How are the details filled in?</legend><div class="opts two" id="fills"></div></fieldset>
+  <div class="row"><button class="opt" id="unsure" aria-pressed="false" style="white-space:nowrap"><kbd>U</kbd><span>Not sure</span></button><input id="note" maxlength="500" placeholder="Note, optional (/)" aria-label="Note"></div>
+  <div class="foot"><div id="msg" role="status"></div>
+  <div class="row"><button id="back">Back <kbd>←</kbd></button><button id="save">Save and next <kbd>Enter</kbd></button><button id="fwd" aria-label="Next card without saving"><kbd>→</kbd></button></div></div>
+</aside>
+<dialog id="guide">
+  <div class="top"><h2>How to label</h2><button id="close">Start labelling <kbd>Esc</kbd></button></div>
+  <ul>
+    <li><b>Go by the fields, not only the header.</b> If they disagree, trust the fields.</li>
+    <li><b>Ignore quality.</b> Faded, tilted, coloured or cut-off cards keep their normal kind.</li>
+    <li><b>Two cards in one scan, or a card that covers another, count as Other.</b> One record cannot be read from them safely.</li>
+    <li><b>An empty card keeps its kind.</b> If the layout is recognisable, choose it, then “Nothing filled in”.</li>
+    <li><b>For question 2, look at the details, not the printed form labels.</b> Ignore signatures, page numbers and check marks.</li>
+    <li><b>Press U if you hesitated,</b> and still give your best answer. Those cards show where the definitions are unclear.</li>
+    <li>Some cards come up twice on purpose. Answer from what you see, without looking back.</li>
+  </ul>
+  <p>Keys: the digit or letter beside each answer, <kbd>Enter</kbd> to save, <kbd>Z</kbd> to zoom, <kbd>←</kbd> <kbd>→</kbd> to move. Each card is saved at once, so you can stop at any time.</p>
+  <div id="examples"></div>
+</dialog>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+let S, item, cur, dirty = false, busy = false, shownAt = 0, hiddenMs = 0, hiddenAt = 0;
+
+const kind = () => S.kinds.find(k => k.id === cur.variant);
+const firstOpen = () => { for (let i = 1; i <= S.total; i++) if (!S.answers[i]) return i; return null; };
+
+function option(o, field) {
+  const text = el('span', {}, el('b', { textContent: o.name }));
+  if (o.tell) text.append(el('small', { textContent: o.tell }));
+  const b = el('button', { className: 'opt', type: 'button' }, el('kbd', { textContent: o.key.toUpperCase() }), text);
+  b.dataset.id = o.id; b.onclick = () => pick(field, o.id);
+  return b;
+}
+function pick(field, id) {
+  cur[field] = id; dirty = true; $('msg').textContent = '';
+  if (field === 'variant' && !kind().sublabels.some(s => s.id === cur.sublabel)) cur.sublabel = null;
+  paint();
+}
+function paint() {
+  const press = (box, id) => { for (const b of box.children) b.setAttribute('aria-pressed', b.dataset.id === id); };
+  press($('kinds'), cur.variant); press($('fills'), cur.fill);
+  const subs = kind()?.sublabels ?? [];
+  $('subs-box').hidden = !subs.length;
+  $('subs').replaceChildren(...subs.map(s => option(s, 'sublabel'))); press($('subs'), cur.sublabel);
+  $('unsure').setAttribute('aria-pressed', cur.unsure);
+  const done = Object.keys(S.answers).length;
+  $('count').textContent = `Card ${item} of ${S.total} · ${done} labelled`; $('bar').max = S.total; $('bar').value = done;
+  $('next-open').disabled = done === S.total;
+}
+function go(i) {
+  if (i < 1 || i > S.total) return;
+  item = i; dirty = false; hiddenMs = 0; shownAt = Date.now();
+  const a = S.answers[i];
+  cur = a ? { ...a } : { variant: null, fill: null, sublabel: null, unsure: false, note: '' };
+  $('note').value = cur.note; $('msg').textContent = ''; $('stage').classList.remove('zoom');
+  $('card').src = `/card/${i}`; $('card').alt = `Card ${i}`;
+  if (i < S.total) new Image().src = `/card/${i + 1}`;
+  $('stage').focus({ preventScroll: true }); paint();
+}
+function move(step) {
+  if (dirty) { $('msg').textContent = 'Not saved yet. Press Enter to save, or Esc to undo your changes.'; return; }
+  go(item + step);
+}
+async function save() {
+  if (busy) return;
+  const missing = !cur.variant ? 'Choose the kind of card.' : kind().sublabels.length && !cur.sublabel ? 'Choose the layout.' : !cur.fill ? 'Choose how it is filled in.' : '';
+  if (missing) { $('msg').textContent = missing; return; }
+  busy = true; cur.note = $('note').value.trim();
+  const answer = { variant: cur.variant, fill: cur.fill, sublabel: cur.sublabel, unsure: cur.unsure, note: cur.note };
+  try {
+    const r = await fetch('/label', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ item, ...answer, seconds: Math.round((Date.now() - shownAt - hiddenMs) / 100) / 10 }) });
+    const reply = await r.json();
+    if (!r.ok) throw new Error(reply.error);
+    S.answers[item] = answer; dirty = false;
+    if (firstOpen() === null) { paint(); $('msg').textContent = ''; alert(`All ${S.total} cards are labelled. Thank you! You can close this page.`); }
+    else if (item < S.total) go(item + 1); else go(firstOpen());
+  } catch (e) {
+    $('msg').textContent = `NOT saved: ${e instanceof TypeError ? 'the labelling server is not running' : e.message}. Your answer is still here; try again.`;
+  } finally { busy = false; }
+}
+function zoom(ev) {
+  const on = $('stage').classList.toggle('zoom'), img = $('card'), box = img.getBoundingClientRect();
+  const fx = ev ? (ev.clientX - box.left) / box.width : .5, fy = ev ? (ev.clientY - box.top) / box.height : .5;
+  if (!on) { img.src = `/card/${item}`; return; }
+  const at = item;
+  img.onload = () => { img.onload = null; if (item === at && $('stage').classList.contains('zoom')) $('stage').scrollTo(img.width * fx - $('stage').clientWidth / 2, img.height * fy - $('stage').clientHeight / 2); };
+  img.src = `/full/${item}`;
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = Date.now(); else if (hiddenAt) { hiddenMs += Date.now() - hiddenAt; hiddenAt = 0; } });
+document.addEventListener('keydown', e => {
+  if (!S || e.metaKey || e.ctrlKey || e.altKey || $('guide').open) return;
+  const typing = e.target === $('note');
+  if (e.key === 'Enter') { if (typing || e.target.tagName !== 'BUTTON' || e.target.classList.contains('opt')) { e.preventDefault(); if (!e.repeat) save(); } return; }
+  if (e.key === 'Escape') { if (typing) $('stage').focus(); else go(item); return; }
+  if (typing) return;
+  const k = e.key.toLowerCase(), hit = list => list.find(o => o.key === k);
+  if (k === 'arrowleft' && !$('stage').classList.contains('zoom')) move(-1);
+  else if (k === 'arrowright' && !$('stage').classList.contains('zoom')) move(1);
+  else if (k === 'z') zoom();
+  else if (k === '?') $('guide').showModal();
+  else if (k === '/') { e.preventDefault(); $('note').focus(); }
+  else if (k === 'u') $('unsure').click();
+  else if (hit(S.kinds)) pick('variant', hit(S.kinds).id);
+  else if (hit(S.fills)) pick('fill', hit(S.fills).id);
+  else if (hit(kind()?.sublabels ?? [])) pick('sublabel', hit(kind().sublabels).id);
+});
+$('card').onclick = zoom; $('save').onclick = save; $('back').onclick = () => move(-1); $('fwd').onclick = () => move(1);
+$('unsure').onclick = () => { cur.unsure = !cur.unsure; dirty = true; paint(); };
+$('note').oninput = () => { cur.note = $('note').value; dirty = true; };
+$('next-open').onclick = () => { if (dirty) move(0); else go(firstOpen()); };
+$('help').onclick = () => $('guide').showModal(); $('close').onclick = () => $('guide').close();
+$('guide').onclose = () => $('stage').focus();
+window.onbeforeunload = e => { if (dirty) e.preventDefault(); };
+
+fetch('/state').then(r => r.json()).then(s => {
+  S = s;
+  $('kinds').append(...S.kinds.map(k => option(k, 'variant'))); $('fills').append(...S.fills.map(f => option(f, 'fill')));
+  for (const k of S.kinds) {
+    $('examples').append(el('h3', { textContent: k.name }), el('p', { textContent: k.tell, style: 'margin:0 0 6px' }));
+    if (k.examples.length) $('examples').append(el('div', { className: 'ex' }, ...k.examples.map(x => el('figure', {}, el('img', { src: `/example/${x.id}`, loading: 'lazy', alt: `Example: ${k.name}` }), el('figcaption', { textContent: x.caption })))));
+  }
+  go(firstOpen() ?? 1);
+  if (!Object.keys(S.answers).length) $('guide').showModal();
+}).catch(() => { $('msg').textContent = 'Could not load the cards. Is the labelling server running?'; });
+</script>
+</body>
+</html>

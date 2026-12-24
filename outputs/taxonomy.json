@@ -1,0 +1,276 @@
+{
+ "collection": "biglam/index-cards-southborough-vital-records",
+ "cards": 8661,
+ "variants": [
+  {
+   "id": "D1",
+   "name": "Handwritten register card",
+   "description": "\"Vol. N - Deaths - Page N\" header on a ruled card. Some layouts hold the whole record; others continue on the next card (D2).",
+   "years": "1850-1939",
+   "cards": 2797,
+   "share": 0.3229,
+   "fields": [
+    "name",
+    "maiden name",
+    "date of death",
+    "place of death",
+    "age",
+    "sex",
+    "race",
+    "marital status",
+    "residence",
+    "occupation",
+    "birthplace",
+    "cause of death",
+    "place of burial",
+    "father's name",
+    "mother's name",
+    "father's birthplace",
+    "mother's birthplace",
+    "date of record",
+    "register volume and page"
+   ],
+   "extraction_hint": "A name in brackets after a woman's name is her maiden name. Ditto marks repeat the line above.",
+   "second_part_of": null,
+   "layouts": {
+    "list layout, mostly Vol. 2-4": 1405,
+    "column layout, mostly Vol. 2": 513,
+    "list layout, mostly Vol. 1": 427,
+    "column layout, mostly Vol. 3": 362,
+    "column layout, 1850-52": 90
+   },
+   "examples": [
+    "death-02604",
+    "death-03980",
+    "death-02371",
+    "death-02076"
+   ]
+  },
+  {
+   "id": "D2",
+   "name": "Handwritten continuation card",
+   "description": "The rest of the D1 card before it: parents and date of record. Carries no name of the deceased.",
+   "years": "1850-1939",
+   "cards": 1527,
+   "share": 0.1763,
+   "fields": [
+    "father's name",
+    "mother's name",
+    "father's birthplace",
+    "mother's birthplace",
+    "date of record"
+   ],
+   "extraction_hint": "\"M. N. of Mother\", or just \"M.\", means the mother's maiden name.",
+   "second_part_of": "D1",
+   "layouts": {
+    "continuation, lighter labels": 754,
+    "continuation, bolder labels": 494,
+    "continuation, one or two lines": 279
+   },
+   "examples": [
+    "death-06476",
+    "death-02759",
+    "death-03889",
+    "death-05406"
+   ]
+  },
+  {
+   "id": "D3",
+   "name": "Typed short card",
+   "description": "Four or five typed lines. Worded Died / In / Age until 1970, Date / Place / Age after.",
+   "years": "1941-2000",
+   "cards": 1958,
+   "share": 0.2261,
+   "fields": [
+    "name",
+    "maiden name",
+    "date of death",
+    "place of death",
+    "age",
+    "sex",
+    "race",
+    "date of record",
+    "card number",
+    "register volume and page"
+   ],
+   "extraction_hint": "Until the early 1960s, sex and race are two letters after the name, with no label (\"F W\"). A name in brackets is a maiden name.",
+   "second_part_of": null,
+   "layouts": {
+    "typed, compact, 1961-95": 562,
+    "small card, tilted, 1963-79": 337,
+    "typed 'DEATHS', 1941-63": 302,
+    "typed on ruled card, 1950-60": 290,
+    "typed, wide spacing, 1996-2000": 152,
+    "round-cornered card, 1971-74": 124,
+    "small card, straight, 1965-79": 114,
+    "hole-punched card, 1985-87": 77
+   },
+   "examples": [
+    "death-01649",
+    "death-01263",
+    "death-04327",
+    "death-02831"
+   ]
+  },
+  {
+   "id": "D5",
+   "name": "Printed record with address",
+   "description": "Computer-printed capitals, with an ADDRESS line.",
+   "years": "2000-2015",
+   "cards": 676,
+   "share": 0.0781,
+   "fields": [
+    "name",
+    "date of death",
+    "place of death",
+    "age",
+    "sex",
+    "residence",
+    "date of record",
+    "card number"
+   ],
+   "extraction_hint": "The ADDRESS line is the person's home, not the place of death.",
+   "second_part_of": null,
+   "layouts": {
+    "printed capitals, 2001-15": 676
+   },
+   "examples": [
+    "death-02447",
+    "death-05286",
+    "death-04411",
+    "death-03677"
+   ]
+  },
+  {
+   "id": "D6",
+   "name": "Typed full record",
+   "description": "Full typed record on a ruled \"Vol. 4\" card, parents and cause of death included.",
+   "years": "1949-1952",
+   "cards": 63,
+   "share": 0.0073,
+   "fields": [
+    "name",
+    "maiden name",
+    "date of death",
+    "place of death",
+    "age",
+    "sex",
+    "race",
+    "marital status",
+    "residence",
+    "occupation",
+    "birthplace",
+    "cause of death",
+    "place of burial",
+    "father's name",
+    "mother's name",
+    "father's birthplace",
+    "mother's birthplace",
+    "register volume and page",
+    "date at the bottom"
+   ],
+   "extraction_hint": "\"Birthplace\" can appear three times: for the person, the father and the mother, in that order. The date at the bottom has no label; it is probably the burial or the record date.",
+   "second_part_of": null,
+   "layouts": {
+    "typed full record, 1949-52": 63
+   },
+   "examples": [
+    "death-03816",
+    "death-04271",
+    "death-02706",
+    "death-06921"
+   ]
+  },
+  {
+   "id": "V1",
+   "name": "Veteran's grave registration, front",
+   "description": "Printed form, fields 1-8.",
+   "years": "about 1935-2006",
+   "cards": 807,
+   "share": 0.0932,
+   "fields": [
+    "name",
+    "date of birth",
+    "date of death",
+    "cause of death",
+    "place of burial",
+    "date of burial",
+    "grave location",
+    "earlier burial place",
+    "war",
+    "branch of service",
+    "military unit",
+    "veteran organisation",
+    "grave marker",
+    "key number"
+   ],
+   "extraction_hint": "\"Not Here\" on the cemetery line means no grave was found; it is not a place. The \"Born\" line may hold a place instead of a date.",
+   "second_part_of": null,
+   "layouts": {
+    "form front, fuller": 593,
+    "form front, sparse, older wars": 214
+   },
+   "examples": [
+    "vet_dpw-01117",
+    "vet_dpw-00430",
+    "vet_dpw-01187",
+    "vet_dpw-00338"
+   ]
+  },
+  {
+   "id": "V2",
+   "name": "Veteran's grave registration, back",
+   "description": "Printed form, fields 9-19. Carries no name; always follows its front.",
+   "years": "about 1935-2006",
+   "cards": 806,
+   "share": 0.0931,
+   "fields": [
+    "next of kin",
+    "undertaker",
+    "type of stone",
+    "government stone",
+    "reporting organisation",
+    "decorations",
+    "date of enlistment",
+    "date of discharge",
+    "service number",
+    "remarks",
+    "registration officer"
+   ],
+   "extraction_hint": "Often empty: check `fill` before sending it to extraction.",
+   "second_part_of": "V1",
+   "layouts": {
+    "form back, mostly typed": 381,
+    "form back, empty or nearly": 217,
+    "form back, handwritten": 208
+   },
+   "examples": [
+    "vet_dpw-00036",
+    "vet_dpw-00275",
+    "vet_dpw-00764",
+    "vet_dpw-00790"
+   ]
+  },
+  {
+   "id": "O",
+   "name": "Other, needs review",
+   "description": "Not one of the forms above: recycled form backs, letters, overlapping cards, covers.",
+   "years": "",
+   "cards": 27,
+   "share": 0.0031,
+   "fields": [],
+   "extraction_hint": "",
+   "second_part_of": null,
+   "layouts": {
+    "form backs, letters, overlaps": 27
+   },
+   "examples": [
+    "death-00635",
+    "vet_dpw-01280",
+    "vet_dpw-01278",
+    "vet_clerk-00192",
+    "vet_dpw-01277"
+   ]
+  }
+ ]
+}

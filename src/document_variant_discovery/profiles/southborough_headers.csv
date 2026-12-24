@@ -1,0 +1,18 @@
+# 2797 D1 cards were read by claude-opus-5-6. Those not listed are death records with a heading that agrees.
+card_id,heading,record,agree
+death-00466,Births,death,False
+death-05074,Births,birth,True
+death-05584,Births,birth,True
+death-05585,Births,birth,True
+death-05586,Births.,birth,True
+death-05587,Births,birth,True
+death-05588,Births,birth,True
+death-05589,Births.,birth,True
+death-05595,Births,birth,True
+death-05596,Births,birth,True
+death-05598,Births,birth,True
+death-05599,Births,birth,True
+death-05600,Births,birth,True
+death-06084,Births,death,False
+death-06165,Births,death,False
+vet_dpw-01099,,other,True
